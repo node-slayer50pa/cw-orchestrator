@@ -23,15 +23,15 @@ pub struct CwPlusContract<
     Chain: TxHandler,
     E: Serialize + Debug,
     I: Serialize + Debug,
-    Q: Serialize,
-    M: Serialize,
+    Q: Serialize + Debug,
+    M: Serialize + Debug,
 >(Contract<Chain, E, I, Q, M>)
 where
     <Chain as TxHandler>::Response: IndexResponse;
 
 // Generally considered bad practice but best solution rn.
 // Circumventing the Orphan rule
-impl<Chain: TxHandler, E: Serialize + Debug, I: Serialize + Debug, Q: Serialize, M: Serialize> Deref
+impl<Chain: TxHandler, E: Serialize + Debug, I: Serialize + Debug, Q: Serialize+ Debug, M: Serialize+ Debug> Deref
     for CwPlusContract<Chain, E, I, Q, M>
 where
     <Chain as TxHandler>::Response: IndexResponse,
@@ -45,7 +45,7 @@ where
 
 // Generally considered bad practice but best solution rn.
 // Circumventing the Orphan rule
-impl<Chain: TxHandler, E: Serialize + Debug, I: Serialize + Debug, Q: Serialize, M: Serialize>
+impl<Chain: TxHandler, E: Serialize + Debug, I: Serialize + Debug, Q: Serialize+ Debug, M: Serialize+ Debug>
     DerefMut for CwPlusContract<Chain, E, I, Q, M>
 where
     <Chain as TxHandler>::Response: IndexResponse,
