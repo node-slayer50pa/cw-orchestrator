@@ -15,11 +15,14 @@ pub struct InstantiateMsg {}
 
 #[cw_serde]
 #[cfg_attr(feature = "cw-orch", derive(cw_orch::ExecuteFns))]
-pub enum ExecuteMsg {
+pub enum ExecuteMsg<T = String> {
     FirstMessage {},
     #[cfg_attr(feature = "cw-orch", payable)]
     SecondMessage {
-        t: String,
+        t: T,
+    },
+    ThirdMessage {
+        t: T,
     },
 }
 
@@ -49,7 +52,7 @@ pub fn instantiate(
     Ok(Response::new().add_attribute("action", "instantiate"))
 }
 
-#[entry_point]
+#[cfg_attr(feature = "export", entry_point)]
 #[cfg_attr(feature = "cw-orch", cw_orch::interface_entry_point)]
 pub fn execute(
     _deps: DepsMut,
@@ -62,10 +65,13 @@ pub fn execute(
             Ok(Response::new().add_attribute("action", "first message passed"))
         }
         ExecuteMsg::SecondMessage { t: _ } => Err(StdError::generic_err("Second Message Failed")),
+        ExecuteMsg::ThirdMessage { .. } => {
+            Ok(Response::new().add_attribute("action", "third message passed"))
+        }
     }
 }
 
-#[entry_point]
+#[cfg_attr(feature = "export", entry_point)]
 #[cfg_attr(feature = "cw-orch", cw_orch::interface_entry_point)]
 pub fn query(_deps: Deps, _env: Env, msg: QueryMsg) -> StdResult<Binary> {
     match msg {
@@ -74,7 +80,7 @@ pub fn query(_deps: Deps, _env: Env, msg: QueryMsg) -> StdResult<Binary> {
     }
 }
 
-#[entry_point]
+#[cfg_attr(feature = "export", entry_point)]
 #[cfg_attr(feature = "cw-orch", cw_orch::interface_entry_point)]
 pub fn migrate(_deps: DepsMut, _env: Env, msg: MigrateMsg) -> StdResult<Response> {
     if msg.t.eq("success") {
